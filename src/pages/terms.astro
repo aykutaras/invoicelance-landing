@@ -1,0 +1,80 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import BaseHead from '../layouts/BaseHead.astro';
+import { siteUrl } from '../config/site';
+
+const title = 'Terms of Service — invoicelance';
+const description =
+    'Terms of Service for invoicelance. Read about your rights, data ownership, credits, and account policies.';
+
+const lastUpdated = new Date().toLocaleDateString('en-GB', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+});
+---
+<PublicLayout activePage="terms">
+    <BaseHead
+        slot="head"
+        title={title}
+        description={description}
+        url={`${siteUrl}/terms`}
+    />
+
+    <div class="px-6 py-12 lg:px-12">
+        <article class="prose-legal mx-auto">
+            <h1>Terms of Service</h1>
+            <p class="text-muted-foreground">Last updated: {lastUpdated}</p>
+
+            <h2>1. Acceptance of Terms</h2>
+            <p>
+                By accessing and using this invoicing application ("Service"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Service.
+            </p>
+
+            <h2>2. Description of Service</h2>
+            <p>
+                The Service provides online invoice creation, management, PDF generation, and payment tracking tools for freelancers and small businesses.
+            </p>
+
+            <h2>3. User Accounts</h2>
+            <p>
+                You must provide accurate information when creating an account. You are responsible for maintaining the security of your account credentials. Each account is for a single business entity.
+            </p>
+
+            <h2>4. Credits and Payments</h2>
+            <p>
+                The Service offers 3 free invoice finalizations per month. Additional invoices require purchased credit packs. Credits are non-refundable but never expire. Prices are in EUR and may be updated with 30 days notice.
+            </p>
+
+            <h2>5. Data Ownership</h2>
+            <p>
+                You retain full ownership of all data you enter into the Service, including client information, invoices, and financial records. We do not claim any rights to your data.
+            </p>
+
+            <h2>6. Privacy</h2>
+            <p>
+                Your data is stored securely and isolated per account. We do not sell or share your data with third parties. See our <a href="/privacy">Privacy Policy</a> for details.
+            </p>
+
+            <h2>7. Service Availability</h2>
+            <p>
+                We strive for high availability but do not guarantee uninterrupted access. We may perform maintenance with advance notice when possible.
+            </p>
+
+            <h2>8. Termination</h2>
+            <p>
+                You may delete your account at any time. We may suspend accounts that violate these terms. Upon deletion, your data will be permanently removed within 30 days.
+            </p>
+
+            <h2>9. Limitation of Liability</h2>
+            <p>
+                The Service is provided "as is". We are not liable for any indirect, incidental, or consequential damages arising from your use of the Service.
+            </p>
+
+            <h2>10. Changes to Terms</h2>
+            <p>
+                We may update these terms with 30 days notice via email. Continued use after changes constitutes acceptance.
+            </p>
+        </article>
+    </div>
+</PublicLayout>

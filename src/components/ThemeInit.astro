@@ -1,0 +1,16 @@
+---
+---
+<script is:inline>
+    (function () {
+        try {
+            var a = localStorage.getItem('appearance') || 'system';
+            var dark =
+                a === 'dark' ||
+                (a === 'system' &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches);
+            var r = document.documentElement;
+            r.classList.toggle('dark', dark);
+            r.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+    })();
+</script>

@@ -1,0 +1,137 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import BaseHead from '../layouts/BaseHead.astro';
+import { appUrl, siteUrl } from '../config/site';
+import { CheckCircle } from '@lucide/astro';
+
+const title = 'Pricing — invoicelance';
+const description =
+    'Simple, transparent pricing. No subscriptions. Pay-as-you-go invoice credits starting from free. 3 free invoices per month, credit packs from €9.';
+
+const packs = [
+    {
+        name: 'Free',
+        price: '0',
+        period: 'forever',
+        invoices: '3 invoices/month',
+        features: [
+            'Create unlimited drafts',
+            '3 finalized invoices per month',
+            'PDF generation & download',
+            'Client management',
+            'Payment tracking',
+            'Dashboard & reports',
+        ],
+        cta: 'Start Free',
+        highlight: false,
+    },
+    {
+        name: 'Starter Pack',
+        price: '9',
+        period: 'one-time',
+        invoices: '15 invoices',
+        features: [
+            'Everything in Free',
+            '15 invoice credits',
+            'Credits never expire',
+            'Email invoices to clients',
+            'Priority support',
+        ],
+        cta: 'Buy Starter',
+        highlight: true,
+    },
+    {
+        name: 'Growth Pack',
+        price: '19',
+        period: 'one-time',
+        invoices: '40 invoices',
+        features: [
+            'Everything in Starter',
+            '40 invoice credits',
+            'Best value per invoice',
+            'Credits never expire',
+        ],
+        cta: 'Buy Growth',
+        highlight: false,
+    },
+    {
+        name: 'Pro Pack',
+        price: '39',
+        period: 'one-time',
+        invoices: '100 invoices',
+        features: [
+            'Everything in Growth',
+            '100 invoice credits',
+            'Lowest price per invoice',
+            'Credits never expire',
+        ],
+        cta: 'Buy Pro',
+        highlight: false,
+    },
+];
+
+const registerUrl = `${appUrl}/register`;
+---
+<PublicLayout activePage="pricing">
+    <BaseHead
+        slot="head"
+        title={title}
+        description={description}
+        url={`${siteUrl}/pricing`}
+    />
+
+    <div class="px-6 py-20 lg:px-12">
+        <div class="mx-auto max-w-5xl">
+            <div class="mb-16 text-center">
+                <h1 class="mb-4 text-3xl font-bold lg:text-4xl">
+                    Simple, transparent pricing
+                </h1>
+                <p class="mx-auto max-w-xl text-lg text-muted-foreground">
+                    No subscriptions. No hidden fees. Pay only when you need more than 3 invoices per month.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                {packs.map((pack) => (
+                    <div class={`flex flex-col rounded-xl border p-6 ${pack.highlight ? 'border-primary shadow-lg' : ''}`}>
+                        {pack.highlight && (
+                            <div class="mb-3 text-xs font-semibold tracking-wider text-primary uppercase">
+                                Most Popular
+                            </div>
+                        )}
+                        <h3 class="mb-2 text-lg font-semibold">{pack.name}</h3>
+                        <div class="mb-1">
+                            <span class="text-3xl font-bold">&euro;{pack.price}</span>
+                        </div>
+                        <div class="mb-2 text-sm text-muted-foreground">{pack.period}</div>
+                        <div class="mb-6 text-sm font-medium text-primary">{pack.invoices}</div>
+                        <ul class="mb-6 flex-1 space-y-2">
+                            {pack.features.map((feature) => (
+                                <li class="flex items-start gap-2 text-sm">
+                                    <CheckCircle class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                                    {feature}
+                                </li>
+                            ))}
+                        </ul>
+                        <a
+                            href={registerUrl}
+                            class={`w-full rounded-md px-4 py-2 text-center text-sm font-medium transition-colors ${
+                                pack.highlight
+                                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                                    : 'border border-border text-foreground hover:bg-accent'
+                            }`}
+                        >
+                            {pack.cta}
+                        </a>
+                    </div>
+                ))}
+            </div>
+
+            <div class="mt-16 text-center">
+                <p class="text-sm text-muted-foreground">
+                    All prices in EUR. Credits never expire. Free invoices reset on the 1st of each month.
+                </p>
+            </div>
+        </div>
+    </div>
+</PublicLayout>

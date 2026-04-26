@@ -1,0 +1,50 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import BaseHead from '../layouts/BaseHead.astro';
+import { siteUrl, supportEmail } from '../config/site';
+import { Mail } from '@lucide/astro';
+
+const title = 'Contact — invoicelance';
+const description =
+    'Get in touch with the invoicelance team. We are here to help with questions about invoicing, your account, or anything else.';
+---
+<PublicLayout activePage="contact">
+    <BaseHead
+        slot="head"
+        title={title}
+        description={description}
+        url={`${siteUrl}/contact`}
+    />
+
+    <div class="px-6 py-12 lg:px-12">
+        <div class="mx-auto max-w-2xl">
+            <div class="mb-12 text-center">
+                <h1 class="mb-4 text-4xl font-bold tracking-tight lg:text-5xl">
+                    Contact Us
+                </h1>
+                <p class="text-lg text-muted-foreground">
+                    Have a question or need help? We are here for you.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-lg border bg-accent/30 p-5">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Mail class="h-4 w-4" />
+                </div>
+                <div>
+                    <p class="text-sm font-medium">Email us directly</p>
+                    <a
+                        href={`mailto:${supportEmail}`}
+                        class="text-sm text-primary hover:underline"
+                    >
+                        {supportEmail}
+                    </a>
+                </div>
+            </div>
+
+            <p class="mt-6 text-center text-sm text-muted-foreground">
+                We typically respond within one business day.
+            </p>
+        </div>
+    </div>
+</PublicLayout>

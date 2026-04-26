@@ -1,0 +1,214 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import BaseHead from '../layouts/BaseHead.astro';
+import { appUrl, siteUrl } from '../config/site';
+import {
+    BarChart3,
+    FileText,
+    Receipt,
+    Send,
+    Users,
+    Zap,
+} from '@lucide/astro';
+
+const title = 'Simple Invoicing for Freelancers | invoicelance';
+const description =
+    'Create professional invoices, track payments, and manage clients. Built for Dutch freelancers with 21% VAT, KvK support, and GDPR compliance. 3 free invoices per month.';
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'invoicelance',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description:
+        'Simple invoicing software for Dutch freelancers and small businesses',
+    offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'EUR',
+    },
+};
+
+const features = [
+    {
+        icon: Users,
+        title: 'Client Management',
+        desc: 'Organize clients, contacts, and billing details in one place.',
+    },
+    {
+        icon: FileText,
+        title: 'Professional Invoices',
+        desc: 'Create invoices with line items, VAT calculation, and custom notes.',
+    },
+    {
+        icon: FileText,
+        title: 'PDF Generation',
+        desc: 'Generate and download professional PDF invoices instantly.',
+    },
+    {
+        icon: Receipt,
+        title: 'Payment Tracking',
+        desc: 'Record payments and auto-update invoice status when fully paid.',
+    },
+    {
+        icon: BarChart3,
+        title: 'Dashboard & Reports',
+        desc: 'Revenue trends, top clients, and invoice status overview at a glance.',
+    },
+    {
+        icon: Send,
+        title: 'Email Invoices',
+        desc: 'Send invoices directly to clients via email with PDF attached.',
+    },
+];
+
+const pricingPreview = [
+    { name: 'Free', price: '0', invoices: '3/month', highlight: false, per: 'forever' },
+    { name: 'Starter', price: '9', invoices: '15 invoices', highlight: true, per: 'one-time' },
+    { name: 'Growth', price: '19', invoices: '40 invoices', highlight: false, per: 'one-time' },
+];
+
+const faq = [
+    {
+        q: 'Do I need a credit card to start?',
+        a: 'No. You get 3 free invoices every month without entering any payment information.',
+    },
+    {
+        q: 'Do credits expire?',
+        a: 'Free invoices reset monthly. Purchased credit packs never expire — use them whenever you need.',
+    },
+    {
+        q: 'Can I download PDF invoices?',
+        a: 'Yes. Every invoice can be previewed, downloaded as PDF, or printed directly from the app.',
+    },
+    {
+        q: 'What happens if I run out of credits?',
+        a: 'You can still create draft invoices. You just need credits to finalize and send them. Buy a pack anytime.',
+    },
+    {
+        q: 'Is my data secure?',
+        a: 'Yes. Each account is fully isolated. Your clients, invoices, and data are only visible to you.',
+    },
+];
+
+const registerUrl = `${appUrl}/register`;
+---
+<PublicLayout activePage="home">
+    <BaseHead
+        slot="head"
+        title={title}
+        description={description}
+        url={`${siteUrl}/`}
+        jsonLd={jsonLd}
+    />
+
+    <div class="flex flex-1 flex-col">
+        <section class="flex flex-col items-center justify-center px-6 py-20 lg:px-12 lg:py-28">
+            <div class="mx-auto max-w-3xl text-center">
+                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm text-primary">
+                    <Zap class="h-4 w-4" />3 free invoices every month
+                </div>
+                <h1 class="mb-6 text-4xl font-bold tracking-tight lg:text-6xl">
+                    Invoice your clients
+                    <br />
+                    <span class="text-primary">in minutes, not hours.</span>
+                </h1>
+                <p class="mx-auto mb-10 max-w-xl text-lg text-muted-foreground">
+                    Create professional invoices, generate PDFs, track payments, and get paid faster. Built for freelancers and small teams who want simplicity, not complexity.
+                </p>
+                <div class="flex items-center justify-center gap-4">
+                    <a
+                        href={registerUrl}
+                        class="rounded-md bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                    >
+                        Start Free — No Card Required
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-t bg-accent/30 px-6 py-20 lg:px-12">
+            <div class="mx-auto max-w-5xl">
+                <h2 class="mb-12 text-center text-2xl font-bold lg:text-3xl">
+                    Everything you need, nothing you don&apos;t
+                </h2>
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {features.map(({ icon: Icon, title: t, desc }) => (
+                        <div class="rounded-lg border bg-background p-6">
+                            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                <Icon class="h-5 w-5" />
+                            </div>
+                            <h3 class="mb-1 font-semibold">{t}</h3>
+                            <p class="text-sm text-muted-foreground">{desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 py-20 lg:px-12">
+            <div class="mx-auto max-w-4xl text-center">
+                <h2 class="mb-4 text-2xl font-bold lg:text-3xl">
+                    Pay only when you need more
+                </h2>
+                <p class="mb-12 text-muted-foreground">
+                    Start with 3 free invoices every month. Buy credit packs when you need more — no subscriptions, no surprises.
+                </p>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                    {pricingPreview.map(({ name, price, invoices, highlight, per }) => (
+                        <div class={`rounded-xl border p-8 ${highlight ? 'border-primary shadow-lg' : ''}`}>
+                            {highlight && (
+                                <div class="mb-4 text-xs font-semibold tracking-wider text-primary uppercase">
+                                    Most Popular
+                                </div>
+                            )}
+                            <h3 class="mb-2 text-lg font-semibold">{name}</h3>
+                            <div class="mb-1 text-3xl font-bold">&euro;{price}</div>
+                            <div class="mb-4 text-sm text-muted-foreground">{per}</div>
+                            <div class="text-sm font-medium">{invoices}</div>
+                        </div>
+                    ))}
+                </div>
+                <div class="mt-8">
+                    <a href="/pricing" class="text-sm font-medium text-primary hover:underline">
+                        View all pricing details &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-t bg-accent/30 px-6 py-20 lg:px-12">
+            <div class="mx-auto max-w-3xl">
+                <h2 class="mb-12 text-center text-2xl font-bold lg:text-3xl">
+                    Frequently asked questions
+                </h2>
+                <div class="space-y-6">
+                    {faq.map(({ q, a }) => (
+                        <div class="rounded-lg border bg-background p-5">
+                            <h3 class="mb-1 font-semibold">{q}</h3>
+                            <p class="text-sm text-muted-foreground">{a}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section class="px-6 py-20 lg:px-12">
+            <div class="mx-auto max-w-2xl text-center">
+                <h2 class="mb-4 text-2xl font-bold lg:text-3xl">
+                    Ready to simplify your invoicing?
+                </h2>
+                <p class="mb-8 text-muted-foreground">
+                    Join thousands of freelancers who send professional invoices in minutes.
+                </p>
+                <a
+                    href={registerUrl}
+                    class="rounded-md bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                    Create Your Free Account
+                </a>
+            </div>
+        </section>
+    </div>
+</PublicLayout>

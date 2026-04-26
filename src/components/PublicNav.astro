@@ -1,0 +1,38 @@
+---
+import { appUrl } from '../config/site';
+import AppLogoIcon from './AppLogoIcon.astro';
+
+type ActivePage = 'home' | 'pricing' | 'terms' | 'privacy' | 'about' | 'contact';
+
+interface Props {
+    activePage: ActivePage;
+}
+
+const { activePage } = Astro.props;
+
+const navLinkClass = (page: ActivePage) => {
+    const base =
+        'rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent';
+    return activePage === page
+        ? `${base} bg-accent text-foreground`
+        : `${base} text-foreground`;
+};
+---
+<header class="flex items-center justify-between px-6 py-4 lg:px-12">
+    <a href="/" class="flex items-center gap-2">
+        <div class="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <AppLogoIcon class="h-5 w-5 fill-current" />
+        </div>
+        <span class="text-lg font-semibold">invoice<span class="font-bold text-primary">lance</span></span>
+    </a>
+    <nav class="flex items-center gap-3">
+        <a href="/about" class={navLinkClass('about')}>About</a>
+        <a href="/pricing" class={navLinkClass('pricing')}>Pricing</a>
+        <a
+            href={appUrl}
+            class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+            To the app
+        </a>
+    </nav>
+</header>

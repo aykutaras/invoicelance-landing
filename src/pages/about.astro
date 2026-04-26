@@ -1,0 +1,117 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import BaseHead from '../layouts/BaseHead.astro';
+import { siteUrl } from '../config/site';
+import { Globe, Lock, Sparkles, Users, Zap } from '@lucide/astro';
+
+const title = 'About — invoicelance';
+const description =
+    'Simple, honest invoicing software built for Dutch freelancers and small businesses. Learn about our mission, story, and technology.';
+
+const nlFeatures = [
+    {
+        icon: Zap,
+        title: '21% VAT by Default',
+        desc: 'The standard Dutch BTW rate is pre-configured. No manual setup required.',
+    },
+    {
+        icon: Users,
+        title: 'KvK-Aware',
+        desc: 'Store your KvK number and have it appear correctly on every invoice.',
+    },
+    {
+        icon: Globe,
+        title: 'IBAN Support',
+        desc: 'Bank account fields are IBAN-formatted so payment details are clear to clients.',
+    },
+    {
+        icon: Lock,
+        title: 'GDPR-First',
+        desc: 'Your data stays in Europe. We do not sell or share your client data.',
+    },
+];
+---
+<PublicLayout activePage="about">
+    <BaseHead
+        slot="head"
+        title={title}
+        description={description}
+        url={`${siteUrl}/about`}
+    />
+
+    <div class="px-6 py-12 lg:px-12">
+        <div class="mx-auto max-w-3xl">
+            <div class="mb-16 text-center">
+                <h1 class="mb-4 text-4xl font-bold tracking-tight lg:text-5xl">
+                    About invoicelance
+                </h1>
+                <p class="text-lg text-muted-foreground">
+                    Simple, honest invoicing software built for Dutch freelancers and small businesses.
+                </p>
+            </div>
+
+            <section class="mb-12">
+                <h2 class="mb-4 text-2xl font-bold">Our Mission</h2>
+                <p class="mb-4 text-muted-foreground">
+                    Invoicing should be simple. You did the work — getting paid should not require a degree in accounting software. invoicelance exists to strip away the complexity and give freelancers and small businesses a clean, fast tool that just works.
+                </p>
+                <p class="text-muted-foreground">
+                    We believe in straightforward pricing, full data ownership, and software that respects your time. No subscriptions you forget to cancel. No hidden fees. No bloat.
+                </p>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 text-2xl font-bold">The Story</h2>
+                <p class="mb-4 text-muted-foreground">
+                    invoicelance was built out of frustration with existing invoicing tools — tools that are either too expensive, too complicated, or packed with features you will never use. Every month, freelancers across the Netherlands spend hours wrestling with software that was built for large accounting teams, not independent professionals.
+                </p>
+                <p class="text-muted-foreground">
+                    We set out to build something better: a focused invoicing tool with sensible defaults for the Dutch market, a clean interface, and a fair pay-as-you-go model. You get 3 free invoices every month, and you only pay when you need more.
+                </p>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 text-2xl font-bold">Built for the Netherlands</h2>
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {nlFeatures.map(({ icon: Icon, title: t, desc }) => (
+                        <div class="rounded-lg border bg-accent/30 p-5">
+                            <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                <Icon class="h-4 w-4" />
+                            </div>
+                            <h3 class="mb-1 font-semibold">{t}</h3>
+                            <p class="text-sm text-muted-foreground">{desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section class="mb-16">
+                <h2 class="mb-4 text-2xl font-bold">Technology</h2>
+                <div class="rounded-lg border bg-accent/30 p-6">
+                    <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Sparkles class="h-4 w-4" />
+                    </div>
+                    <p class="mb-4 text-muted-foreground">
+                        invoicelance is built on a modern, secure stack. The backend runs on Laravel — a battle-tested PHP framework trusted by millions of applications worldwide. The frontend is React with TypeScript, served via Inertia.js for a fast, app-like experience without the complexity of a separate API.
+                    </p>
+                    <p class="text-muted-foreground">
+                        PDFs are generated server-side in pure PHP — no external browser dependencies, no third-party PDF services, no data leaving your account. Everything is fast, reliable, and private by design.
+                    </p>
+                </div>
+            </section>
+
+            <div class="rounded-xl border bg-primary/5 p-8 text-center">
+                <h2 class="mb-2 text-xl font-bold">Have questions?</h2>
+                <p class="mb-6 text-muted-foreground">
+                    We are happy to help. Reach out and we will get back to you quickly.
+                </p>
+                <a
+                    href="/contact"
+                    class="rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</PublicLayout>
